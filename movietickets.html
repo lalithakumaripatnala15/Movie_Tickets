@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>MOVIE TICKETS</title>
+        <link rel="stylesheet" href="movietickets.css">
+    </head>
+    <body>
+        <h1>Book Your Movie Tickets</h1>
+        <div id="movies"></div>
+        <div id="notification">
+             <h2>Latest Notification</h2>
+        </div>
+
+        <script>
+              let movies=[
+                "RISEN",
+                "WAR ROOM",
+                "SON OF GOD"
+             ];
+            function showMovies(movieArray){
+                let movieContainer=
+                document.getElementById("movies");
+                 movieArray.forEach(function(movie){
+                    let[movieName]=[movie];
+                   movieContainer.innerHTML += `
+                      <div class="movieBox">
+                         <h2>${movieName}</h2>
+                         <button onclick="bookTicket('${movieName}')">
+                               Book Ticket
+                         </button>
+                      </div>
+                  `;
+               });
+           }
+
+           function bookTicket(movieName){
+             document.getElementById("notification").innerHTML +=
+               `
+            <p>
+                Ticket booked for: ${movieName}
+            </p>
+            `;
+             }
+             showMovies(movies);
+        </script>
+    </body>
+</html>
